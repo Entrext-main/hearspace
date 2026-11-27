@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="description" content="Hearspace is building the largest mental health awareness platform, and the tools to help you figure out your mental health journey.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hearspace – the largest mental health awareness platform</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Young+Serif&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light;
+  --bg1:#FFFFFF; --bg2:#FFFFFF; --surface:#FFFFFF; --ink:#2B2622; --muted:#675F54;
+  --accent:#A8302A; --accent-ink:#FFFFFF; --sand:#D6CEC2; --line:#DDD6CB; --faint:rgba(43,38,34,.16);
+  --b1:#FFFFFF; --b2:#F3EFE8; --b3:rgba(168,48,42,.08); --b4:#F8F6F1;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark) and (max-width:0px){:root:not([data-theme="light"]){
+  color-scheme:dark;--bg1:#25211D;--bg2:#1A1714;--surface:#2A2622;--ink:#F0EEE8;--muted:#B5ACA0;
+  --accent:#E0786F;--accent-ink:#1E1B18;--sand:#4A3F36;--line:#3E3830;--faint:rgba(240,238,232,.22);
+  --b1:#3A342C;--b2:#4A3F36;--b3:rgba(224,120,111,.22);--b4:#2F2A25}}
+:root[data-theme="never-dark"]{color-scheme:dark;--bg1:#25211D;--bg2:#1A1714;--surface:#2A2622;--ink:#F0EEE8;--muted:#B5ACA0;
+  --accent:#E0786F;--accent-ink:#1E1B18;--sand:#4A3F36;--line:#3E3830;--faint:rgba(240,238,232,.22);
+  --b1:#3A342C;--b2:#4A3F36;--b3:rgba(224,120,111,.22);--b4:#2F2A25}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font:1.0625rem/1.65 Figtree,system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1.05}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+
+/* drifting gradient backdrop */
+.bg{position:fixed;inset:0;z-index:-1;overflow:hidden;background:linear-gradient(180deg,var(--bg1) 0%,var(--bg2) 100%)}
+.blob{position:absolute;border-radius:50%;filter:blur(80px);animation:drift 20s ease-in-out infinite alternate}
+.blob:nth-child(1){width:55vmax;height:55vmax;left:-15vmax;top:-18vmax;background:var(--b1);opacity:.95}
+.blob:nth-child(2){width:46vmax;height:46vmax;right:-14vmax;top:12vh;background:var(--b2);opacity:.65;animation-duration:26s}
+.blob:nth-child(3){width:34vmax;height:34vmax;left:18vw;bottom:-14vmax;background:var(--b3);animation-duration:22s;animation-delay:-6s}
+.blob:nth-child(4){width:40vmax;height:40vmax;right:20vw;bottom:-22vmax;background:var(--b4);animation-duration:30s}
+@keyframes drift{to{transform:translate3d(9vw,7vh,0) scale(1.18)}}
+
+header{display:flex;justify-content:space-between;align-items:center;padding:22px 0}
+.logo{font:600 2.1rem/1 Caveat,"Segoe Script",cursive;color:var(--accent);text-decoration:none}
+.btn{display:inline-block;background:var(--accent);color:var(--accent-ink);border:0;border-radius:999px;padding:14px 28px;font:600 1rem Figtree,sans-serif;text-decoration:none;cursor:pointer;transition:transform .25s}
+.btn:hover{transform:translateY(-3px) scale(1.03)}
+.btn.sm{padding:9px 20px;font-size:.95rem}
+
+/* hero */
+.hero{position:relative;min-height:calc(100vh - 80px);display:flex;flex-direction:column;justify-content:center;padding:30px 0 70px}
+.rings{position:absolute;right:-6%;top:50%;width:min(60vw,560px);aspect-ratio:1;transform:translateY(-50%);z-index:-1;pointer-events:none}
+.rings i{position:absolute;inset:0;border-radius:50%;border:1.5px solid var(--accent);opacity:0;animation:ripple 7s ease-out infinite}
+.rings i:nth-child(2){animation-delay:1.75s}.rings i:nth-child(3){animation-delay:3.5s}.rings i:nth-child(4){animation-delay:5.25s}
+.rings b{position:absolute;inset:40%;border-radius:50%;background:var(--accent);opacity:.9;animation:beat 3.5s ease-in-out infinite}
+@keyframes ripple{0%{transform:scale(.18);opacity:.55}100%{transform:scale(1);opacity:0}}
+@keyframes beat{50%{transform:scale(1.25);opacity:.6}}
+.hero-h{will-change:transform,opacity}
+.hero-h .w{display:block;overflow:hidden;padding-bottom:.08em}
+.hero-h .w>span{display:inline-block;transform:translateY(115%);animation:up 1s cubic-bezier(.2,.8,.2,1) forwards}
+.hero-h .s{font:500 clamp(1.15rem,2.6vw,1.7rem)/1.3 Figtree,system-ui,sans-serif;color:var(--muted);letter-spacing:.01em}
+.hero-h .xl{font-size:clamp(4.2rem,16.5vw,12rem);letter-spacing:-.03em;line-height:.95}
+.hero-h .m{font-size:clamp(2rem,6.4vw,4.8rem);letter-spacing:-.01em}
+.hero-h .w:nth-child(1)>span{animation-delay:.1s}.hero-h .w:nth-child(2)>span{animation-delay:.3s}
+.hero-h .w:nth-child(3)>span{animation-delay:.55s}.hero-h .w:nth-child(4)>span{animation-delay:.8s}
+@keyframes up{to{transform:none}}
+.lead{margin-top:30px;max-width:31em;font-size:clamp(1.1rem,2vw,1.35rem);color:var(--muted);opacity:0;animation:fade 1s 1.2s forwards}
+.cta{margin-top:30px;opacity:0;animation:fade 1s 1.4s forwards;display:flex;gap:18px;align-items:center;flex-wrap:wrap;color:var(--muted);font-size:.95rem}
+@keyframes fade{to{opacity:1}}
+
+/* marquee */
+.marq{overflow:hidden;padding:18px 0;border-block:1px solid var(--line);background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent)}
+.row{display:flex;gap:44px;width:max-content;white-space:nowrap;font:clamp(2.4rem,7vw,5rem)/1.2 "Young Serif",Georgia,serif;will-change:transform}
+.row span{color:transparent;-webkit-text-stroke:1.5px var(--faint)}
+.row span:nth-child(3n){color:var(--accent);-webkit-text-stroke:0;font-style:italic}
+.row span:nth-child(3n+1){color:var(--ink);-webkit-text-stroke:0}
+.row.r2{margin-top:6px;font-size:clamp(1.6rem,4.5vw,3.2rem)}
+
+section{padding:110px 0}
+.statement{font:clamp(1.8rem,4.6vw,3.5rem)/1.2 "Young Serif",Georgia,serif;max-width:19em}
+.statement .t{opacity:.16;transition:opacity .35s,color .35s}
+.statement .t.on{opacity:1}
+.statement .t.hl.on{color:var(--accent)}
+
+/* three growing questions */
+.qs{display:grid;gap:clamp(36px,7vw,90px)}
+.q{transform-origin:left center;will-change:transform,opacity}
+.q small{display:block;font:600 .98rem Figtree,system-ui,sans-serif;letter-spacing:.02em;color:var(--accent);margin-bottom:10px}
+.q h2{letter-spacing:-.02em}
+.q:nth-child(1) h2{font-size:clamp(2.8rem,10vw,7.5rem)}
+.q:nth-child(2) h2{font-size:clamp(1.9rem,5.2vw,4rem);margin-left:clamp(0px,9vw,120px)}
+.q:nth-child(3) h2{font-size:clamp(2.4rem,8vw,6rem);margin-left:clamp(0px,3vw,40px)}
+.q p{margin-top:12px;max-width:26em;color:var(--muted)}
+.q:nth-child(2) p{margin-left:clamp(0px,9vw,120px)}.q:nth-child(3) p{margin-left:clamp(0px,3vw,40px)}
+
+/* journey with drawing line */
+.head{max-width:15em;font-size:clamp(2.2rem,6vw,4.4rem);letter-spacing:-.02em;margin-bottom:56px}
+.jr{position:relative;max-width:780px;padding-left:84px}
+.jr .track{position:absolute;left:27px;top:20px;bottom:20px;width:3px;background:var(--line);border-radius:3px}
+.jr .fill{position:absolute;left:0;top:0;width:100%;height:100%;background:var(--accent);border-radius:3px;transform-origin:top;transform:scaleY(0)}
+.st{position:relative;padding-bottom:56px}
+.st .n{position:absolute;left:-84px;top:0;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:var(--surface);border:2px solid var(--line);color:var(--muted);font:1.3rem "Young Serif",serif;transition:all .5s cubic-bezier(.3,1.6,.5,1)}
+.st.on .n{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);transform:scale(1.18)}
+.st h3{font-size:clamp(1.6rem,3.4vw,2.3rem);padding-top:6px}
+.st p{color:var(--muted);margin-top:8px;max-width:30em}
+
+/* chat */
+.chat{max-width:560px;margin:0 auto;background:var(--surface);border:1px solid var(--line);border-radius:30px;padding:24px;box-shadow:0 30px 70px -40px rgba(43,38,34,.35)}
+.chat h3{font-size:1.6rem;margin-bottom:14px}
+.chips{display:flex;flex-wrap:wrap;gap:9px}
+.chip{border:1.5px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:8px 17px;font:500 .97rem Figtree,sans-serif;cursor:pointer;transition:all .2s}
+.chip:hover{border-color:var(--accent);transform:translateY(-2px)}
+.log{display:flex;flex-direction:column;gap:10px;margin-top:18px;min-height:40px}
+.bub{max-width:86%;padding:11px 16px;border-radius:18px;font-size:1rem;animation:pop .4s cubic-bezier(.2,.8,.2,1)}
+.bub.me{align-self:flex-end;background:var(--accent);color:var(--accent-ink);border-bottom-right-radius:6px}
+.bub.hs{align-self:flex-start;background:var(--sand);border-bottom-left-radius:6px}
+.dots i{display:inline-block;width:7px;height:7px;margin:0 2px;border-radius:50%;background:var(--muted);animation:blink 1s infinite}
+.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
+@keyframes blink{50%{transform:translateY(-5px);opacity:.4}}
+@keyframes pop{from{transform:scale(.7);opacity:0}}
+
+.prog{position:fixed;top:0;left:0;height:3px;width:100%;background:var(--accent);transform-origin:left;transform:scaleX(0);z-index:50}
+.floaties{position:absolute;inset:0;pointer-events:none;z-index:-1}
+.floaties span{position:absolute;font-size:clamp(1.8rem,4.2vw,3.2rem);animation:bob 6s ease-in-out infinite;filter:drop-shadow(0 12px 14px rgba(43,38,34,.15))}
+@keyframes bob{50%{transform:translateY(-20px) rotate(7deg)}}
+/* facts */
+.fgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.fcard{background:var(--surface);border:1px solid var(--line);border-radius:30px;padding:30px;box-shadow:0 30px 60px -42px rgba(43,38,34,.4);opacity:0;transform:translateY(46px) scale(.97);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1)}
+.fcard.on{opacity:1;transform:none}
+.fcard.big{grid-column:1/-1;display:grid;grid-template-columns:auto 1fr;gap:40px;align-items:center}
+.fcard .num{font:clamp(2.4rem,5.4vw,4rem)/1 "Young Serif",Georgia,serif;color:var(--accent);letter-spacing:-.02em;margin:10px 0 8px}
+.fcard p{color:var(--muted);max-width:26em}
+.fcard p b{color:var(--ink)}
+.dots49{display:grid;grid-template-columns:repeat(7,1fr);gap:9px;width:min(260px,60vw)}
+.dots49 i{aspect-ratio:1;border-radius:50%;background:var(--line);transition:background .6s,transform .6s cubic-bezier(.3,1.6,.5,1);transition-delay:calc(var(--i)*22ms)}
+.fcard.on .dots49 i.hi{background:var(--accent);transform:scale(1.3)}
+.faces{display:flex;gap:10px;font-size:2.8rem;line-height:1}
+.faces span{display:block;width:34px;height:58px;border-radius:17px 17px 8px 8px;background:var(--line);transition:all .7s .3s}
+.fcard.on .faces span:first-child{background:var(--accent);transform:scale(1.08)}
+.emo{font-size:2.8rem;line-height:1;display:inline-block;animation:bob 5s ease-in-out infinite}
+.bar{height:16px;border-radius:99px;background:var(--line);overflow:hidden;margin:12px 0 8px}
+.bar span{display:block;height:100%;width:0;background:var(--accent);border-radius:99px;transition:width 1.6s .3s cubic-bezier(.2,.8,.2,1)}
+.fcard.on .bar span{width:2%;min-width:10px}
+.src{margin-top:22px;font-size:.88rem;color:var(--muted)}
+@media (max-width:760px){.fgrid{grid-template-columns:1fr}.fcard.big{grid-template-columns:1fr;gap:22px}}
+@media (prefers-reduced-motion:reduce){.fcard{opacity:1;transform:none}.bar span{width:2%;min-width:10px}}
+/* story */
+.story{height:330vh;position:relative}
+.sticky{position:sticky;top:0;height:100vh;display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.pgs{display:flex;gap:8px;margin-bottom:28px}
+.pg{flex:0 0 56px;height:3px;background:var(--line);border-radius:3px;overflow:hidden}
+.pg i{display:block;height:100%;background:var(--accent);transform-origin:left;transform:scaleX(0)}
+.texts{position:relative;height:320px}
+.pn{position:absolute;inset:0 0 auto 0;opacity:0;transform:translateY(24px);transition:opacity .7s cubic-bezier(.2,.8,.2,1),transform .7s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+.pn.on{opacity:1;transform:none}
+.pn h2{font-size:clamp(2.4rem,5.2vw,4.3rem);letter-spacing:-.02em}
+.pn p{margin-top:20px;max-width:27em;color:var(--muted);font-size:1.15rem}
+.dev{position:relative;height:440px;background:var(--surface);border:1px solid var(--line);border-radius:28px;box-shadow:0 40px 80px -48px rgba(43,38,34,.45);overflow:hidden}
+.scr{position:absolute;inset:24px;opacity:0;transform:translateY(20px);transition:opacity .7s cubic-bezier(.2,.8,.2,1),transform .7s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+.scr.on{opacity:1;transform:none}
+.dh{display:flex;justify-content:space-between;align-items:center;font-size:.85rem;color:var(--muted);padding-bottom:14px;border-bottom:1px solid var(--line);margin-bottom:20px}
+.dh span{border:1px solid var(--line);border-radius:99px;padding:2px 10px;font-size:.78rem}
+.scr h4{font:1.5rem/1.2 "Young Serif",Georgia,serif;margin:0 0 20px;font-weight:400}
+.mrow{margin-bottom:18px}
+.ml{display:flex;justify-content:space-between;font-size:.95rem;margin-bottom:7px}
+.ml span:last-child{color:var(--muted)}
+.mb{height:10px;border-radius:99px;background:var(--line);overflow:hidden}
+.bf{display:block;height:100%;width:0;background:var(--accent);border-radius:99px;transition:width 1.2s .25s cubic-bezier(.2,.8,.2,1)}
+.scr.on .bf{width:var(--w)}
+.scr svg{width:100%;height:auto;display:block}
+.gl line{stroke:var(--line);stroke-width:1}
+.ln{fill:none;stroke:var(--accent);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.6s .2s cubic-bezier(.4,0,.2,1)}
+.scr.on .ln{stroke-dashoffset:0}
+.dt circle{fill:var(--surface);stroke:var(--accent);stroke-width:2}
+.dt .hl{fill:var(--accent)}
+.an{font:500 10px Figtree,sans-serif;fill:var(--ink)}
+.dl text{font:500 10px Figtree,sans-serif;fill:var(--muted);text-anchor:middle}
+.ins{margin-top:14px;font-size:.95rem;color:var(--muted)}
+.ck{display:flex;gap:14px;align-items:center;padding:15px 0;border-bottom:1px solid var(--line)}
+.ck strong{display:block;font-weight:600;font-size:1rem}
+.ck small{color:var(--muted)}
+.ck .c{flex:0 0 26px;height:26px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;transition:all .4s var(--d,0s)}
+.ck .c::after{content:"";width:6px;height:11px;border:solid var(--accent-ink);border-width:0 2px 2px 0;transform:rotate(45deg) scale(0);margin-top:-2px;transition:transform .35s var(--d,0s)}
+.scr.on .ck .c{background:var(--accent);border-color:var(--accent)}
+.scr.on .ck .c::after{transform:rotate(45deg) scale(1)}
+.cap{margin-top:14px;font-size:.85rem;color:var(--muted);text-align:center}
+@media (max-width:860px){.sticky{grid-template-columns:1fr;gap:16px;align-content:center}.texts{height:215px}.pn h2{font-size:2.1rem}.pn p{font-size:1rem;margin-top:12px}.dev{height:350px}.scr{inset:18px}.pgs{margin-bottom:16px}}
+@media (prefers-reduced-motion:reduce){.story{height:auto}.sticky{position:static;height:auto;display:block}.texts{height:auto}.pn,.scr{position:static;opacity:1;transform:none;margin-bottom:28px}.dev{height:auto;padding:24px}.bf{width:var(--w)}.ln{stroke-dashoffset:0}.ck .c{background:var(--accent);border-color:var(--accent)}.ck .c::after{transform:rotate(45deg) scale(1)}}
+/* join */
+.join{position:relative;overflow:hidden;background:var(--accent);color:var(--accent-ink);border-radius:36px;padding:clamp(48px,9vw,96px) 28px;text-align:center}
+.join::before,.join::after{content:"";position:absolute;border-radius:50%;border:1.5px solid rgba(255,255,255,.35);left:50%;top:50%;width:60%;aspect-ratio:1;transform:translate(-50%,-50%);animation:ripple 6s ease-out infinite}
+.join::after{animation-delay:3s}
+.join>*{position:relative}
+.join h2{font-size:clamp(2.2rem,7vw,5rem);letter-spacing:-.02em}
+.join p{margin:16px auto 28px;max-width:32em;opacity:.92}
+.join form{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.join input{flex:1 1 260px;max-width:380px;border:0;border-radius:999px;padding:15px 24px;font:1rem Figtree,sans-serif;background:#fff;color:#2B2622}
+.join .btn{background:#2B2622;color:#fff}
+.join .ok{min-height:1.6em;margin-top:16px;font-weight:600}
+@media (prefers-color-scheme:dark) and (max-width:0px){:root:not([data-theme="light"]) .join .btn{background:#1E1B18;color:#F0EEE8}}
+.care{margin-top:36px;padding:18px 22px;border-radius:18px;background:var(--surface);border:1px solid var(--line);color:var(--muted);font-size:.96rem}
+footer{padding:30px 0 50px;color:var(--muted);font-size:.95rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+@media (max-width:760px){section{padding:76px 0}.jr{padding-left:70px}.st .n{left:-70px;width:50px;height:50px}.jr .track{left:23px}.rings{opacity:.5}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}
+  .hero-h .w>span{transform:none}.lead,.cta{opacity:1}.statement .t{opacity:1}}
+</style>
+</head>
+<body>
+<div class="prog" id="prog"></div>
+<div class="bg" aria-hidden="true"><div class="blob"></div><div class="blob"></div><div class="blob"></div><div class="blob"></div></div>
+
+<div class="wrap">
+  <header>
+    <a class="logo" href="#top" aria-label="Hearspace home">hearspace.</a>
+    <a class="btn sm" href="https://www.linkedin.com/company/hearspacee/" rel="noopener">Follow on LinkedIn</a>
+  </header>
+
+  <main id="top">
+    <div class="hero">
+      <div class="rings" aria-hidden="true"><i></i><i></i><i></i><i></i><b></b></div>
+      <h1 class="hero-h" id="heroH">
+        <span class="w s"><span>Building the</span></span>
+        <span class="w xl"><span id="big">largest</span></span>
+        <span class="w m"><span>awareness platform</span></span>
+        <span class="w s"><span>for mental health.</span></span>
+      </h1>
+      <p class="lead">And the tools to help you figure out your mental health journey. A community where you can say what you feel, understand yourself better, and find support without fear.</p>
+      <div class="cta"><a class="btn" href="https://www.linkedin.com/company/hearspacee/" rel="noopener">Follow on LinkedIn</a><span>Follow along as we build in the open.</span></div>
+    </div>
+  </main>
+</div>
+
+<div class="marq" aria-hidden="true">
+  <div class="row" id="r1"><span>anxious</span><span>calm</span><span>hopeful</span><span>overwhelmed</span><span>okay</span><span>lonely</span><span>grateful</span><span>numb</span><span>seen</span></div>
+  <div class="row r2" id="r2"><span>express</span><span>understand</span><span>heal</span><span>reflect</span><span>connect</span><span>grow</span></div>
+</div>
+
+<div class="wrap">
+  <section>
+    <p class="statement" id="stmt">People struggle to understand what they’re feeling, why they’re feeling it, and what to do about it, because they lack consistent, personal emotional support.</p>
+  </section>
+
+  <section class="facts">
+    <h2 class="head">You’re not the only one. </h2>
+    <div class="fgrid">
+      <div class="fcard big"><div class="dots49" id="dg" aria-hidden="true"></div><div><div class="num">1 in 7</div><p>people in the world live with a mental disorder. That’s about <b><span data-count="1.1" data-dec="1">0</span> billion</b> people.</p></div></div>
+      <div class="fcard"><div class="faces" aria-hidden="true"><span></span><span></span><span></span></div><div class="num">1 in 3</div><p>people with depression receive formal mental health care.</p></div>
+      <div class="fcard"><div class="num"><span data-count="359">0</span> million</div><p>people live with an anxiety disorder.</p></div>
+      <div class="fcard"><div class="bar" aria-hidden="true"><span></span></div><div class="num">2%</div><p>is the median share of government health budgets spent on mental health.</p></div>
+      <div class="fcard"><div class="num">US$<span data-count="1">0</span> trillion</div><p>is lost every year to depression and anxiety, by WHO’s estimate.</p></div>
+    </div>
+    <p class="src">Source: World Health Organization, “Mental disorders” fact sheet and “World mental health today” (2025).</p>
+  </section>
+
+  <div class="story" id="story">
+    <div class="sticky">
+      <div>
+        <div class="pgs" aria-hidden="true"><span class="pg"><i></i></span><span class="pg"><i></i></span><span class="pg"><i></i></span></div>
+        <div class="texts">
+          <div class="pn on" data-i="0"><h2>What am I feeling?</h2><p>Put a name to it. Check in with a few taps and see your emotions laid out in front of you, instead of swirling in your head.</p></div>
+          <div class="pn" data-i="1"><h2>Why am I feeling it?</h2><p>Spot the patterns. See what moves with your mood, like sleep, work and people, and hear how others have worked through the same thing.</p></div>
+          <div class="pn" data-i="2"><h2>What do I do about it?</h2><p>Get steady, personal next steps, and a community to take them with, so support isn’t a one-time answer.</p></div>
+        </div>
+      </div>
+      <div>
+        <div class="dev">
+          <div class="scr on" data-i="0">
+            <div class="dh"><b>Today’s check-in</b><span>Preview</span></div>
+            <h4>How are you feeling?</h4>
+            <div class="mrow"><div class="ml"><span>Anxious</span><span>High</span></div><div class="mb"><span class="bf" style="--w:72%"></span></div></div>
+            <div class="mrow"><div class="ml"><span>Tired</span><span>Medium</span></div><div class="mb"><span class="bf" style="--w:54%"></span></div></div>
+            <div class="mrow"><div class="ml"><span>Irritable</span><span>Low</span></div><div class="mb"><span class="bf" style="--w:31%"></span></div></div>
+            <div class="mrow"><div class="ml"><span>Hopeful</span><span>Low</span></div><div class="mb"><span class="bf" style="--w:18%"></span></div></div>
+          </div>
+          <div class="scr" data-i="1">
+            <div class="dh"><b>Your week</b><span>Preview</span></div>
+            <h4>What moves your mood</h4>
+            <svg viewBox="0 0 320 165" role="img" aria-label="Example mood line across a week, dipping on Wednesday after short sleep and rising after talking to a friend">
+              <g class="gl"><line x1="10" x2="310" y1="20" y2="20"/><line x1="10" x2="310" y1="50" y2="50"/><line x1="10" x2="310" y1="80" y2="80"/><line x1="10" x2="310" y1="110" y2="110"/></g>
+              <polyline class="ln" pathLength="1" points="20,80 66.7,110 113.3,110 160,50 206.7,80 253.3,50 300,20"/>
+              <g class="dt"><circle cx="20" cy="80" r="4"/><circle cx="66.7" cy="110" r="4"/><circle cx="113.3" cy="110" r="5.5" class="hl"/><circle cx="160" cy="50" r="5.5" class="hl"/><circle cx="206.7" cy="80" r="4"/><circle cx="253.3" cy="50" r="4"/><circle cx="300" cy="20" r="4"/></g>
+              <text x="113.3" y="130" text-anchor="middle" class="an">Slept 4h</text>
+              <text x="160" y="36" text-anchor="middle" class="an">Talked to a friend</text>
+              <g class="dl"><text x="20" y="158">Mon</text><text x="66.7" y="158">Tue</text><text x="113.3" y="158">Wed</text><text x="160" y="158">Thu</text><text x="206.7" y="158">Fri</text><text x="253.3" y="158">Sat</text><text x="300" y="158">Sun</text></g>
+            </svg>
+            <p class="ins">Example insight: your mood tends to dip after short sleep and lift after time with people.</p>
+          </div>
+          <div class="scr" data-i="2">
+            <div class="dh"><b>Your next steps</b><span>Preview</span></div>
+            <h4>Small, doable, with support</h4>
+            <div class="ck" style="--d:.3s"><span class="c"></span><div><strong>Write down what’s on your mind</strong><small>5 minutes</small></div></div>
+            <div class="ck" style="--d:.6s"><span class="c"></span><div><strong>Share it in the community</strong><small>Anonymously, if you prefer</small></div></div>
+            <div class="ck" style="--d:.9s"><span class="c"></span><div><strong>Try a guided breathing exercise</strong><small>3 minutes</small></div></div>
+          </div>
+        </div>
+        <p class="cap">A preview of what we’re building. Illustrative, not real data.</p>
+      </div>
+    </div>
+  </div>
+
+  <section>
+    <h2 class="head">Awareness first. Then the tools.</h2>
+    <div class="jr" id="jr">
+      <div class="track"><div class="fill" id="fill"></div></div>
+      <div class="st"><span class="n">1</span><h3>Build the community</h3><p>Bring people together to talk honestly about how they feel and to support one another.</p></div>
+      <div class="st"><span class="n">2</span><h3>Learn what people really struggle with</h3><p>Listen to the common problems that come up again and again in the space.</p></div>
+      <div class="st"><span class="n">3</span><h3>Launch a suite of tools</h3><p>Release technology-based applications for those problems, all connected inside Hearspace, to help you figure out your own journey.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="chat">
+      <h3>How are you feeling today?</h3>
+      <div class="chips" id="chips">
+        <button class="chip" type="button" data-k="anxious">Anxious</button>
+        <button class="chip" type="button" data-k="low">Low</button>
+        <button class="chip" type="button" data-k="overwhelmed">Overwhelmed</button>
+        <button class="chip" type="button" data-k="lonely">Lonely</button>
+        <button class="chip" type="button" data-k="okay">Okay</button>
+        <button class="chip" type="button" data-k="hopeful">Hopeful</button>
+      </div>
+      <div class="log" id="log" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section id="join" style="padding-top:40px">
+    <div class="join">
+      <h2>Building this together.</h2>
+      <p>Follow Hearspace on LinkedIn to watch the community and the tools take shape.</p>
+      <a class="btn" href="https://www.linkedin.com/company/hearspacee/" rel="noopener">Follow on LinkedIn</a>
+    </div>
+    <p class="care">Hearspace is a peer community and is not a substitute for professional care. If you are in crisis or thinking about harming yourself, please contact local emergency services or a crisis helpline right away.</p>
+  </section>
+
+  <footer><span>© 2026 Hearspace</span><a href="https://www.linkedin.com/company/hearspacee/" rel="noopener">Follow us on LinkedIn</a></footer>
+</div>
+
+<script>
+(function(){
+  var rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var $=function(s){return document.querySelector(s)};
+  var clamp=function(v){return Math.max(0,Math.min(1,v))};
+
+  /* split statement into words */
+  var stmt=$('#stmt'),txt=stmt.textContent.trim().split(' ');
+  var hl=['feeling,','feeling','why','what','support.'];
+  stmt.textContent='';
+  txt.forEach(function(w,i){var s=document.createElement('span');s.className='t'+(hl.indexOf(w)>-1?' hl':'');s.textContent=w;stmt.appendChild(s);stmt.appendChild(document.createTextNode(' '))});
+  var words=stmt.querySelectorAll('.t');
+
+  /* marquees */
+  var rows=[$('#r1'),$('#r2')];
+  rows.forEach(function(r){r.innerHTML+=r.innerHTML+r.innerHTML});
+  var grows=document.querySelectorAll('[data-grow]'),steps=document.querySelectorAll('.st');
+  var heroH=$('#heroH'),big=$('#big'),fill=$('#fill'),jr=$('#jr');
+  var sy=scrollY,prog=$('#prog'),st=$('#story'),stepIdx=-1,pgs=st.querySelectorAll('.pg i');
+
+  function frame(t){
+    var y0=scrollY,vh=innerHeight;sy+=(y0-sy)*.085;if(Math.abs(y0-sy)<.2)sy=y0;
+    var y=sy,d0=y0-sy;
+    prog.style.transform='scaleX('+clamp(y0/Math.max(1,document.documentElement.scrollHeight-vh))+')';
+    if(!rm){
+      rows.forEach(function(r,i){
+        var w=r.scrollWidth/3,d=(t*(i?.02:.035)+y*(i?.3:.5))%w;
+        r.style.transform='translate3d('+(i?-w+d:-d)+'px,0,0)';
+      });
+      heroH.style.transform='translate3d(0,'+(y*.18)+'px,0)';
+      heroH.style.opacity=1-clamp(y/(vh*.9))*.85;
+      big.style.letterSpacing=(-.03*16+clamp(y/vh)*26)+'px';
+      grows.forEach(function(el){
+        var r=el.getBoundingClientRect(),p=clamp((vh-r.top-d0)/(vh*.65));
+        el.style.transform='scale('+(.5+.5*p)+')';el.style.opacity=.15+.85*p;
+      });
+    }
+    var sr=stmt.getBoundingClientRect(),sp=clamp((vh*.85-sr.top-d0)/(sr.height+vh*.1));
+    var n=rm?words.length:Math.floor(sp*(words.length+1));
+    words.forEach(function(w,i){w.classList.toggle('on',i<n)});
+    var jrr=jr.getBoundingClientRect(),jp=clamp((vh*.6-jrr.top-d0)/jrr.height);
+    fill.style.transform='scaleY('+(rm?1:jp)+')';
+    if(!rm){var sr2=st.getBoundingClientRect(),tp=clamp(-(sr2.top+d0)/Math.max(1,sr2.height-vh)),ix=Math.min(2,Math.floor(tp*3));
+      if(ix!==stepIdx){stepIdx=ix;st.querySelectorAll('[data-i]').forEach(function(e){e.classList.toggle('on',+e.dataset.i===ix)})}
+      pgs.forEach(function(e,i){e.style.transform='scaleX('+clamp(tp*3-i)+')'})}
+    steps.forEach(function(s){var r=s.getBoundingClientRect();s.classList.toggle('on',rm||r.top<vh*.6)});
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+
+  /* chat */
+  var data={
+    anxious:"Worry feels loud when it stays inside. Here you can say it out loud and meet people who know that feeling.",
+    low:"Low days are real, and you don’t have to explain them perfectly. Share them here anyway.",
+    overwhelmed:"When everything piles up, naming one thing at a time helps. What’s weighing on you most?",
+    lonely:"Feeling alone doesn’t mean you are. This community exists to remind you of that.",
+    okay:"Okay is a fine place to be. Checking in on days like this helps you notice what keeps you steady.",
+    hopeful:"Good moments matter too. Share what’s helping and lift someone else along the way."
+  };
+  var dg=$('#dg');
+  for(var k=0;k<49;k++){var dt=document.createElement('i');dt.style.setProperty('--i',k);if([2,9,17,22,30,37,45].indexOf(k)>-1)dt.className='hi';dg.appendChild(dt)}
+  function count(n){var to=parseFloat(n.dataset.count),dec=+n.dataset.dec||0,t0=null;
+    if(rm){n.textContent=to.toFixed(dec);return}
+    function s(t){if(!t0)t0=t;var p=Math.min((t-t0)/1800,1),e=1-Math.pow(1-p,3);n.textContent=(to*e).toFixed(dec);if(p<1)requestAnimationFrame(s)}
+    requestAnimationFrame(s)}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;
+    e.target.classList.add('on');e.target.querySelectorAll('[data-count]').forEach(count);io.unobserve(e.target)})},{threshold:.3});
+  document.querySelectorAll('.fcard').forEach(function(c,i){c.style.transitionDelay=(i%2*120)+'ms';io.observe(c)});
+  var log=$('#log'),busy=false;
+  document.querySelectorAll('.chip').forEach(function(c){
+    c.addEventListener('click',function(){
+      if(busy)return;busy=true;
+      log.innerHTML='';
+      var me=document.createElement('div');me.className='bub me';me.textContent='I’m feeling '+c.dataset.k+'.';log.appendChild(me);
+      var ty=document.createElement('div');ty.className='bub hs dots';ty.innerHTML='<i></i><i></i><i></i>';log.appendChild(ty);
+      setTimeout(function(){ty.className='bub hs';ty.textContent=data[c.dataset.k];busy=false},rm?0:1100);
+    });
+  });
+  })();
+</script>
+</body>
+</html>
